@@ -248,6 +248,7 @@ jobs:
 
             find ./bin/targets/ -type f -exec mv -f {} ./upload/ \;
 
+            cd ./upload/ && sha256sum *squashfs-sysupgrade*.bin > sysupgrade.sha256 && cd ..
             make clean -j$(nproc)
           fi
 
